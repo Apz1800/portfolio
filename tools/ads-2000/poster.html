@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Michroma&family=Comfortaa:wght@300;400&family=Syncopate:wght@400;700&family=Libre+Baskerville:wght@400;700&family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:794px;overflow:hidden;background:#000;color:#fff}
+#ad{position:relative;width:1920px;height:794px;overflow:hidden;font-family:Montserrat,sans-serif}
+.abs{position:absolute}
+.fill{position:absolute;inset:0}
+.cover{background-size:cover;background-position:center;background-repeat:no-repeat}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.fine{font:400 11px/1.35 Montserrat;letter-spacing:.02em;color:rgba(255,255,255,.62)}
+.spaced{font:500 15px/1.7 Montserrat;letter-spacing:.32em;text-transform:uppercase}
+</style></head><body><div id="ad"></div>
+<script>
+const A={
+
+// 1. pub voiture/4x4 debut 2000 : heros au centre, soleil, accroche centree en capitales, pied de page de marque + mentions legales
+vr:`
+ <div class="fill cover" style="background-image:url(vr-safety-6.jpg);background-size:1920px auto;background-position:center 30%;filter:contrast(1.12) saturate(1.15) brightness(1.02)"></div>
+ <div class="fill" style="background:linear-gradient(180deg,rgba(20,60,140,.55) 0%,rgba(20,60,140,0) 45%),linear-gradient(0deg,rgba(0,0,0,.88) 0%,rgba(0,0,0,.35) 22%,transparent 40%)"></div>
+ <div class="fill" style="background:radial-gradient(circle at 50% -6%,#fff 0,#fff 60px,rgba(255,255,255,.75) 110px,rgba(255,255,255,.18) 260px,transparent 420px);mix-blend-mode:screen"></div>
+ <div class="abs" style="left:0;right:0;top:150px;text-align:center;font:700 44px/1 Montserrat;letter-spacing:.06em;color:#fff;text-shadow:0 2px 14px rgba(0,30,80,.6)">IT ONLY LOOKS SAFE.</div>
+ <div class="abs" style="left:0;right:0;bottom:58px;display:flex;align-items:baseline;justify-content:center;gap:22px;font:600 22px/1 Montserrat;letter-spacing:.08em">
+   <span style="opacity:.85">THE NEW</span><span style="font:800 40px/1 Montserrat;letter-spacing:.14em">EIFFAGE VR SAFETY TRAINING</span><span style="opacity:.85">SPOT IT BEFORE IT HAPPENS.</span></div>
+ <div class="abs fine" style="left:0;right:0;bottom:22px;text-align:center">Virtual reality serious game made with Unreal Engine 5 by a team of 3, built with and for Eiffage. 8 SUVA safety rules, several site scenarios, one final debrief. Headset required. Hard hat not included.</div>
+ <div class="abs" style="right:60px;bottom:22px;font:600 12px/1 Montserrat;letter-spacing:.14em;opacity:.8">APZ1800.GITHUB.IO/PORTFOLIO</div>`,
+
+// 2. pub console 2000 : photo graphique, logotype fin chrome cuivre, trois cadres obliques en escalier
+door:`
+ <div class="fill cover" style="background-image:url(the-door-1.jpg);background-size:1920px auto;background-position:center 55%;filter:contrast(1.1) saturate(.85) brightness(1.15)"></div>
+ <div class="fill" style="background:linear-gradient(0deg,rgba(6,10,26,.75),transparent 50%),linear-gradient(90deg,rgba(6,10,26,.8),rgba(6,10,26,.2) 55%,rgba(6,10,26,.35))"></div>
+ <div class="abs" style="left:1240px;top:90px;width:360px;height:600px;border-radius:180px 180px 0 0;overflow:hidden;box-shadow:0 0 0 6px #f6e7c8,0 0 60px 18px rgba(255,236,170,.75),0 0 160px 40px rgba(255,220,140,.35)">
+   <div class="fill cover" style="background-image:url(the-door-2.jpg);background-size:auto 100%;background-position:42% center;filter:saturate(1.15) brightness(1.08)"></div>
+   <div class="fill" style="background:radial-gradient(ellipse at 50% 100%,rgba(255,250,220,.55),transparent 60%)"></div></div>
+ <div class="abs" style="left:1180px;top:690px;width:480px;height:70px;background:radial-gradient(ellipse at 50% 0,rgba(255,236,170,.55),transparent 70%)"></div>
+ <div class="abs" style="left:96px;top:150px">
+   <div style="font:400 120px/1 Michroma;letter-spacing:.16em;background:linear-gradient(180deg,#fff4ec 0%,#f3c0a6 46%,#b8684f 53%,#ffe3d2 100%);-webkit-background-clip:text;color:transparent;filter:drop-shadow(0 4px 14px rgba(0,0,0,.6))">THE<br>DOOR</div>
+   <div style="margin-top:22px;font:400 30px/1 'Libre Baskerville';color:#c8dc4a;letter-spacing:.04em;text-shadow:0 2px 8px rgba(0,0,0,.7)">Virtual Reality</div></div>
+ ${['open it','walk through','arrive elsewhere'].map((t,i)=>`<div class="abs" style="left:${560+i*120}px;top:${470+i*76}px;width:360px;height:62px;border:2px solid rgba(220,255,250,.9);transform:skewX(-24deg);display:flex;align-items:center;justify-content:${['flex-start','center','flex-end'][i]};padding:0 26px;box-shadow:0 0 14px rgba(160,255,240,.35)"><span style="transform:skewX(24deg);font:italic 400 22px/1 Montserrat;letter-spacing:.36em;color:#effffd;white-space:nowrap">${t}</span></div>`).join('')}
+ <div class="abs" style="right:70px;bottom:52px;border:2px solid #fff;padding:8px 12px;text-align:center;font:700 13px/1.15 Michroma;letter-spacing:.08em">REAL DOOR<br><span style="font:400 10px/1 Montserrat;letter-spacing:.3em">VIRTUAL WORLDS</span></div>
+ <div class="abs fine" style="right:70px;bottom:24px">Unity · Immtech Competition, HSLU · In progress</div>`,
+
+// 3. pochette electro 2000 : monochrome vert, voile de lumiere, trame de points, grilles de carres arrondis, titre fin arrondi minuscule
+styx:`
+ <div class="fill cover" style="background-image:url(styx-shot.png);background-size:1500px auto;background-position:right -40px center;filter:grayscale(1) contrast(1.25) brightness(1.05)"></div>
+ <div class="fill" style="background:#6fd36a;mix-blend-mode:multiply"></div>
+ <div class="fill" style="background:#0b1a08;mix-blend-mode:screen"></div>
+ <div class="fill" style="background:linear-gradient(90deg,#050a04 0%,rgba(5,10,4,.85) 22%,rgba(5,10,4,0) 50%)"></div>
+ <div class="fill" style="background:radial-gradient(ellipse 34% 60% at 82% 12%,#fff 0,#fff 40%,rgba(255,255,230,.7) 60%,rgba(230,255,120,.25) 80%,transparent 100%)"></div>
+ <div class="fill" style="background:repeating-conic-gradient(from 0deg at 74% 62%,rgba(255,255,170,.0) 0deg 3deg,rgba(255,255,170,.22) 3deg 3.4deg);-webkit-mask-image:radial-gradient(circle at 74% 62%,#000 0,#000 120px,transparent 520px);mix-blend-mode:screen"></div>
+ <div class="fill" style="background:radial-gradient(circle at 74% 62%,rgba(255,255,140,.9) 0,rgba(240,255,90,.5) 60px,rgba(200,255,60,.12) 200px,transparent 360px);mix-blend-mode:screen"></div>
+ <div class="fill" style="background-image:radial-gradient(rgba(255,255,255,.55) 1.4px,transparent 1.6px);background-size:11px 11px;-webkit-mask-image:linear-gradient(110deg,#000 0%,rgba(0,0,0,.6) 30%,transparent 55%);opacity:.5"></div>
+ <div id="sq"></div>
+ <div class="abs" style="left:60px;top:470px;width:880px;height:2px;background:rgba(255,255,255,.85)"></div>
+ <div class="abs" style="left:40px;top:470px;width:30px;height:2px;background:rgba(255,255,255,.85);transform-origin:right;transform:rotate(-35deg)"></div>
+ <div class="abs" style="left:96px;top:470px;font:300 150px/1 Comfortaa;letter-spacing:-.01em;color:#fff;text-shadow:0 0 24px rgba(200,255,120,.35)">ferryman</div>
+ <div class="abs" style="left:100px;top:668px;font:400 17px/1 Montserrat;letter-spacing:.02em;color:#fff">adrien puetzer</div>
+ <div class="abs" style="left:380px;top:622px;font:300 96px/1 Comfortaa;color:#fff;text-shadow:0 0 24px rgba(200,255,120,.35)">of the styx</div>
+ <div class="abs" style="left:96px;top:722px;width:560px;height:14px;background:repeating-linear-gradient(-55deg,rgba(255,255,255,.75) 0 3px,transparent 3px 7px)"></div>
+ <div class="abs" style="left:670px;top:728px;width:900px;border-top:3px dotted rgba(255,255,255,.75)"></div>
+ <div class="abs" style="right:70px;top:40px;text-align:right;font:400 15px/1.6 Montserrat;letter-spacing:.24em;color:#14210c">ROW TOGETHER<br>OR SINK TOGETHER</div>
+ <div class="abs fine" style="right:70px;bottom:24px;text-align:right;color:rgba(255,255,255,.75)">two-player co-op · vicon motion capture · tracked paddles · in progress</div>`,
+
+// 4. pub magazine voiture de sport : visuel, petites phrases en italique fine, trait fin, bandeau d'info en bas
+vendetta:`
+ <div class="fill" style="background:#0a0d1c"></div>
+ <div class="fill" style="background:linear-gradient(160deg,#141b3e 0%,#0a0d1c 60%)"></div>
+ <div class="abs cover" style="left:640px;top:0;width:1280px;height:630px;background-image:url(vendetta-key.png);background-size:1280px auto;background-position:center 30%;image-rendering:pixelated;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 180px)"></div>
+ <div class="abs" style="left:70px;top:50px;width:520px;height:1px;background:rgba(255,255,255,.7)"></div>
+ <div class="abs" style="left:110px;top:50px;width:1px;height:240px;background:rgba(255,255,255,.7)"></div>
+ <div class="abs" style="left:130px;top:78px;font:italic 400 26px/1.45 Montserrat;color:#f3ece6">Family First.<br>Revenge Second.</div>
+ <div class="abs" style="left:130px;top:330px;font:italic 400 20px/1 Montserrat;color:rgba(255,255,255,.8)">Some bosses have tommy guns for arms.</div>
+ <div class="abs" style="left:130px;top:380px;font:italic 800 86px/1 Montserrat;letter-spacing:.04em;color:transparent;-webkit-text-stroke:2px #e8e2ff">TONY V.</div>
+ <div class="abs" style="right:60px;top:40px;font:italic 800 26px/1 Montserrat;letter-spacing:-.02em;color:#8fb2ff">AP/</div>
+ <div class="abs" style="left:0;right:0;top:630px;height:4px;background:#f4f1ea"></div>
+ <div class="abs" style="left:0;right:0;top:634px;bottom:0;background:linear-gradient(180deg,#14205a,#0d1640);padding:22px 70px 0">
+   <div style="font:800 22px/1 Montserrat;letter-spacing:.04em">VENDETTA</div>
+   <div style="margin-top:10px;max-width:1620px;font:400 17px/1.45 Montserrat;color:#dfe5ff">Vendetta marks Adrien’s first steps into game development. Built in seven weeks by a team of four in Unity, this 2D pixel-art action platformer follows Tony Vendetta, betrayed by his boss in a retro world where the mob deals in robotic limbs. Three levels and a final boss, Bruno Moretti.</div></div>`,
+
+// 5. pub casque audio japonaise : fond noir, photo bichromie cyan, marque serif en haut, etiquette avec fleche, encart noir cadre
+dino:`
+ <div class="fill" style="background:#000"></div>
+ <div class="abs" style="left:520px;top:0;width:1400px;height:794px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 260px)">
+   <div class="fill cover" style="background-image:url(dino-jungle-poster.jpg);background-size:1760px auto;background-position:-147px -196px;filter:grayscale(1) contrast(1.35) brightness(1.4)"></div>
+   <div class="fill" style="background:#53d6e8;mix-blend-mode:multiply"></div>
+   <div class="fill" style="background:#031418;mix-blend-mode:screen"></div></div>
+ <div class="abs" style="left:70px;top:46px;font:700 54px/1 'Libre Baskerville';letter-spacing:.08em;color:#fff">PUETZER</div>
+ <div class="abs" style="left:790px;top:388px;font:700 22px/1 Michroma;letter-spacing:.06em;color:#021216;transform:rotate(-14deg)">DINO-01 ➔</div>
+ <div class="abs" style="left:70px;top:300px;font:400 22px/1.7 Montserrat;letter-spacing:.3em;color:rgba(255,255,255,.85)">DINO JUNGLE</div>
+ <div class="abs" style="left:70px;top:350px;width:440px;font:400 17px/1.6 Montserrat;color:rgba(255,255,255,.7)">A 43-second short film. A classmate in a mocap suit played the dinosaur. The rest is Blender.</div>
+ <div class="abs" style="right:90px;bottom:120px;background:#000;border:2px solid #fff;padding:16px 30px;font:400 34px/1 'Libre Baskerville';letter-spacing:.04em">Captured, not tamed.</div>
+ <div class="abs fine" style="left:0;right:0;bottom:26px;text-align:center">Dino Jungle, animated short film · Rokoko Studio motion capture · Blender · Solo project · <span style="color:#ff5a4a">NOW SHOWING</span></div>`,
+
+// 6. affiche console 1995-2000 : grain, degrade bleu vers creme, formes au trait lumineuses, texte en capitales espacees justifie, produit en photo
+nether:`
+ <div class="fill" style="background:radial-gradient(ellipse 80% 90% at 12% 30%,#2a1a9a 0%,#3a2fb0 35%,rgba(120,110,200,.6) 60%,rgba(250,244,214,0) 85%),linear-gradient(120deg,#2b1f99 0%,#6b62c4 45%,#e9e3f0 72%,#fbf4d4 100%)"></div>
+ ${[['rect',150,150,120,220],['circle',410,260,0,0],['tri',620,260,0,0]].map(([k,x,y,w,h])=>'').join('')}
+ <svg class="abs" style="left:0;top:0" width="1920" height="794" viewBox="0 0 1920 794"><defs><filter id="gl" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+  <g fill="none" stroke="#fff" stroke-width="16" filter="url(#gl)" stroke-linejoin="miter">
+   <rect x="110" y="140" width="200" height="330"/>
+   <rect x="390" y="190" width="230" height="230" transform="rotate(45 505 305)"/>
+   <path d="M760 160 C 860 160 900 240 860 300 C 820 360 720 330 740 260 C 760 210 820 230 810 270"/>
+  </g></svg>
+ <div class="abs spaced" style="left:110px;top:560px;width:760px;color:#fff;font-size:14px;text-align:justify;text-align-last:justify">Welcome to the era where your street has a second side. Open Snapchat, point your phone, and the portal opens right where you stand.</div>
+ <div class="abs spaced" style="left:110px;top:680px;width:760px;color:rgba(255,255,255,.85);font-size:12px;text-align:justify;text-align-last:justify">Augmented reality lens built with Lens Studio · One semester</div>
+ <div class="abs" style="left:1170px;top:40px;width:690px;font:500 13px/1.8 Montserrat;letter-spacing:.3em;color:#2a2560;text-align:justify;text-align-last:justify">NETHER PORTAL<br>IT IS NOT A FILTER. IT IS A DOOR TO ANOTHER DIMENSION.</div>
+ <div id="phone" class="abs" style="left:1280px;top:170px;width:300px;height:560px;border-radius:44px;background:linear-gradient(135deg,#e9e9ea,#b9b9bf);box-shadow:16px 24px 40px rgba(30,20,80,.45),inset 0 0 0 3px #d6d6d9;transform:rotate(14deg)">
+   <div class="abs" style="left:22px;top:60px;width:256px;height:430px;border-radius:10px;background:#120a1e;overflow:hidden"><canvas id="pc" width="256" height="430"></canvas></div>
+   <div class="abs" style="left:120px;top:20px;width:60px;height:10px;border-radius:5px;background:#8d8d93"></div>
+   <div class="abs" style="left:126px;top:506px;width:48px;height:48px;border-radius:50%;background:#cfcfd3;box-shadow:inset 0 2px 4px rgba(0,0,0,.25)"></div></div>
+ <div class="abs" style="left:1660px;top:640px;font:700 30px/1 Montserrat;letter-spacing:-.01em;color:#1c1840">NETHER<span style="font-weight:400">PORTAL</span></div>`
+};
+const id=location.hash.slice(1),ad=document.getElementById('ad');ad.innerHTML=A[id]+'<div class="grain"></div>';
+// grilles de carres arrondis (Ferryman)
+const sq=document.getElementById('sq');if(sq){let h='';
+ for(let r=0;r<2;r++)for(let c=0;c<14;c++){if(r===0&&c<5)continue;h+=`<div class="abs" style="left:${700+c*86}px;top:${640+r*0}px;width:0;height:0"></div>`}
+ for(let i=0;i<12;i++)h+=`<div class="abs" style="left:${700+i*92}px;top:746px;width:74px;height:40px;border-radius:12px;background:rgba(200,220,200,${i%3===2?.45:.22})"></div>`;
+ for(let i=0;i<9;i++)h+=`<div class="abs" style="left:${1000+i*92}px;top:676px;width:74px;height:40px;border-radius:12px;background:rgba(200,220,200,${i%4===1?.5:.2})"></div>`;
+ for(let r=0;r<5;r++)for(let c=0;c<26;c++){const x=520+c*52+(r%2)*14,y=120+r*56;if(Math.sin(c*1.7+r*2.3)>.15)h+=`<div class="abs" style="left:${x}px;top:${y}px;width:40px;height:44px;border:1.5px solid rgba(255,255,255,.35)"></div>`}
+ for(let i=0;i<6;i++)h+=`<div class="abs" style="right:26px;top:${70+i*110}px;width:70px;height:90px;border:2px solid rgba(255,255,255,.55);border-radius:16px"></div>`;
+ h+=`<div class="abs" style="right:116px;top:40px;width:2px;height:740px;background:linear-gradient(rgba(255,255,255,.7),rgba(255,255,255,.2))"></div>`;
+ sq.innerHTML=h}
+// portail dans l'ecran du telephone (Nether)
+const pc=document.getElementById('pc');if(pc){const g=pc.getContext('2d'),W=256,H=430;const bg=g.createLinearGradient(0,0,0,H);bg.addColorStop(0,'#8aa0b8');bg.addColorStop(.6,'#5d6b7c');bg.addColorStop(1,'#3a3f48');g.fillStyle=bg;g.fillRect(0,0,W,H);
+ g.fillStyle='#4a4f58';g.fillRect(0,H*.62,W,H);g.fillStyle='#c9c4b5';for(let i=0;i<6;i++)g.fillRect(i*48-10,H*.62,30,4);
+ const B=16,x0=58,y0=95,cw=9,ch=15;for(let i=0;i<cw;i++)for(let j=0;j<ch;j++){const e=i===0||j===0||i===cw-1||j===ch-1,x=x0+i*B,y=y0+j*B;if(e){g.fillStyle=`rgb(${20+(i*j)%9},${12+(i+j)%7},${34+(i*3+j)%12})`;g.fillRect(x,y,B,B);g.strokeStyle='rgba(0,0,0,.5)';g.strokeRect(x,y,B,B)}else{const dx=(x-128)/50,dy=(y-215)/100,a=Math.atan2(dy,dx),d=Math.hypot(dx,dy),v=.5+.5*Math.sin(a*3+d*8);g.fillStyle=`rgb(${110+v*110|0},${30+v*40|0},${170+v*85|0})`;g.fillRect(x,y,B,B)}}
+ g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(128,395,18,0,7);g.lineWidth=4;g.strokeStyle='#fff';g.stroke()}
+Promise.all(['400 40px Michroma','300 40px Comfortaa','700 40px "Libre Baskerville"','400 40px "Libre Baskerville"','italic 400 20px Montserrat','800 20px Montserrat','italic 800 20px Montserrat','500 20px Montserrat'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.__ok=1});
+</script></body></html>
