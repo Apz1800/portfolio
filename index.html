@@ -206,6 +206,8 @@ button:not(.t):focus-visible{border-color:#fff;color:#e6f2ff;box-shadow:inset 0 
 @media(hover:hover){button:not(.t):hover{color:#06101e;border-color:#bfe3ff}button:not(.t):hover::before{transform:skewX(-24deg) scaleX(1);transform-origin:left}}
 button:not(.t):active{color:#06101e}button:not(.t):active::before{transform:skewX(-24deg) scaleX(1);transform-origin:left;transition-duration:.15s}
 #go:active{transform:translateX(-50%) translateY(1px)}
+/* les fleches de la galerie restent posees sur l'image (sinon la regle commune ci-dessus les remet dans le flux, sous la photo) */
+button.gnav{position:absolute}
 /* boutons bleus (Visit, Back on the road) : le panneau est blanc */
 #go::before,#mclose::before{background:#fff}
 @media(hover:hover){#go:hover,#mclose:hover{color:#06101e;border-color:#fff}}
@@ -249,7 +251,7 @@ button:not(.t):active{color:#06101e}button:not(.t):active::before{transform:skew
 
 </section>
 <section>
-<h2>VR Safety Manager</h2>
+<h2>Eiffage VR Safety Training</h2>
 <p>VR · Serious game</p>
 <ul><li>Team: 3 people</li><li>Duration: Half a semester</li><li>Tools: Unreal Engine 5, virtual reality</li><li>Partner: Eiffage</li></ul>
 <p>A virtual reality serious game, built with and for Eiffage, to train construction workers on safety rules and hazard spotting.</p>
@@ -362,7 +364,7 @@ const PROJETS=[
   'I love creating experiences: in virtual reality, as games on screens, and as mobile apps, with or without augmented reality. Drive along the road to see the projects I’ve worked on.'],
  media:[]},
 
-{name:'VR Safety Manager',ad:'media/ads/vr.jpg',cat:'VR · Serious game',col:'#ffb400',
+{name:'Eiffage VR Safety Training',ad:'media/ads/vr.jpg',cat:'VR · Serious game',col:'#ffb400',
  stats:[['Team','3 people'],['Duration','Half a semester'],['Tools','Unreal Engine 5, virtual reality'],['Partner','Eiffage']],
  text:['A virtual reality serious game, built with and for Eiffage, to train construction workers on safety rules and hazard spotting.',
   'The player steps into the role of a safety manager on a VR construction site, holding a checklist of the 8 SUVA safety rules. Each level takes place in a different area of the site, with its own scenario: the goal is to find which rules are being broken and mark them on the checklist. Every violation has a severity level.',
