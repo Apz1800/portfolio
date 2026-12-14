@@ -257,60 +257,61 @@ const COL=['#ff4d6a','#ffb400','#00b8e6','#3cc85a','#ff7a1a','#7a5cff'];
 // Un objet = un panneau au bord de l'autoroute, dans l'ordre de la route. Pour ajouter un projet, copie un bloc et remplis-le.
 //  name  : titre (aussi écrit en grand sur le panneau)        cat : catégorie (ligne jaune du panneau)
 //  noGallery : true pour cacher la zone photos/vidéos tant que media est vide
+//  ad    : affiche du panneau publicitaire (image 1920 x 794, dans media/ads/) ; sans ad, le panneau affiche le titre sur un degrade
 //  wip   : true si le projet est en cours                       col : couleur du panneau (facultatif)
 //  stats : lignes [libellé, valeur] du tableau                  text : paragraphes du texte, en bas de la fiche
 //  media : photos et vidéos, dans l'ordre de la galerie (fichiers à mettre dans le dossier media/) :
 //          {video:'media/nom.mp4', poster:'media/nom.jpg'}  ou  {img:'media/nom.jpg', alt:'ce qu’on voit'}
 //          tant que la liste est vide, la fiche affiche des emplacements « à venir ».
 const PROJETS=[
-{name:'About me',cat:'Welcome',col:'#ff4d6a',noGallery:true,
+{name:'About me',ad:'media/ads/about.jpg',cat:'Welcome',col:'#ff4d6a',noGallery:true,
  stats:[['Studies','BSc Immersive Technologies, HSLU Informatik'],['Graduating','2027'],['Based in','Lucerne & Vaud'],['Languages','French, English'],['Open to','Jobs & internships in XR, games and mobile']],
  text:['I’m Adrien Puetzer, a student in the BSc Immersive Technologies at HSLU Informatik, graduating in 2027.',
   'I love creating experiences: in virtual reality, as games on screens, and as mobile apps, with or without augmented reality. Drive along the road to see the projects I’ve worked on.'],
  media:[]},
 
-{name:'VR Safety Manager',cat:'VR · Serious game',col:'#ffb400',
+{name:'VR Safety Manager',ad:'media/ads/vr.jpg',cat:'VR · Serious game',col:'#ffb400',
  stats:[['Team','3 people'],['Duration','Half a semester'],['Tools','Unreal Engine 5, virtual reality'],['Partner','Eiffage']],
  text:['A virtual reality serious game, built with and for Eiffage, to train construction workers on safety rules and hazard spotting.',
   'The player steps into the role of a safety manager on a VR construction site, holding a checklist of the 8 SUVA safety rules. Each level takes place in a different area of the site, with its own scenario: the goal is to find which rules are being broken and mark them on the checklist. Every violation has a severity level.',
   'At the end, a debrief shows the hazards you missed, how serious they were and what they led to (for example, a worker falling 10 m because a guardrail was not secured), and whether you passed the test.'],
  media:[{img:'media/vr-safety-1.jpg',alt:'The construction site in the game, with its crane and containers'},{img:'media/vr-safety-2.jpg',alt:'Aerial view of the construction site'},{img:'media/vr-safety-3.jpg',alt:'The building under construction and the tower crane'},{img:'media/vr-safety-4.jpg',alt:'The site seen from the entrance, behind the fences'},{img:'media/vr-safety-5.jpg',alt:'A worker on site next to a traffic cone'},{img:'media/vr-safety-6.jpg',alt:'A worker in a safety vest under the scaffolding'},{img:'media/vr-safety-7.jpg',alt:'The player talking with a worker next to a guardrail'},{img:'media/vr-safety-8.jpg',alt:'The safety debrief board at the end of the game'}]},
 
-{name:'Nether Portal',cat:'AR · Snapchat lens',col:'#7a5cff',
+{name:'Nether Portal',ad:'media/ads/nether.jpg',cat:'AR · Snapchat lens',col:'#7a5cff',
  stats:[['Team','Solo'],['Duration','1 semester'],['Tools','Lens Studio'],['Platform','Snapchat']],
  text:['An augmented reality Snapchat lens: a Nether portal, inspired by Minecraft, appears in the real world.',
   'If you choose to walk into it and go through, you land in the Nether. Built with Lens Studio, Snap’s lens creation tool.'],
  media:[]},
 
-{name:'The Door',cat:'VR · Physical experience',col:'#00b8e6',wip:true,
+{name:'The Door',ad:'media/ads/door.jpg',cat:'VR · Physical experience',col:'#00b8e6',wip:true,
  stats:[['Team','2 people'],['Duration','1 semester'],['Tools','Unity, virtual reality, physical door'],['Context','Immtech Competition, HSLU']],
  text:['A VR experience created for the Immtech Competition. Our client is the head of the Immersive Technologies bachelor at HSLU, who plans to show it at a fair where bachelor projects are presented.',
   'The experience takes place in a 6 × 9 m space with a real door in the middle. When you open it and walk through, you arrive in a new VR world.',
   'You help a magical creature that got lost using the door and wants to find its way home. There are three worlds, each with its own mini-game, and you go back through the door every time to reach the next one.'],
  media:[{img:'media/the-door-1.jpg',alt:'A night swamp world with giant mushrooms, where the magic door stands'},{img:'media/the-door-2.jpg',alt:'A colorful medieval village world with a tall tower, seen in Unity'}]},
 
-{name:'Ferryman of the Styx',cat:'Motion capture · Game',col:'#3cc85a',wip:true,
+{name:'Ferryman of the Styx',ad:'media/ads/styx.jpg',cat:'Motion capture · Game',col:'#3cc85a',wip:true,
  stats:[['Team','4 people'],['Duration','Half a semester'],['Tools','Vicon system, tracked paddles'],['Context','Motion Capture module']],
  text:['A two-player co-op game made for the Motion Capture module, using a Vicon system. Both players sit in a boat on a river full of obstacles and have 3 lives to last as long as possible.',
   'To row, you actually row: each player holds a paddle fitted with trackers, followed by Vicon cameras placed all around the play area, and the game is shown on a screen in front of them.',
   'The player on the right rows on the right side of the boat and the other one on the left. Since they steer the boat together, they have to agree on how to dodge the obstacles.'],
  media:[]},
 
-{name:'Dino Jungle',cat:'Motion capture · Short film',col:'#ff5c3a',
+{name:'Dino Jungle',ad:'media/ads/dino.jpg',cat:'Motion capture · Short film',col:'#ff5c3a',
  stats:[['Team','Solo, with a classmate as mocap actor'],['Duration','Half a semester'],['Tools','Rokoko Studio, mocap suit, Blender'],['Result','43-second animated short film']],
  text:['A short animated film about an encounter between a caveman and a dinosaur in the jungle. Both characters are animated with motion capture, using a full-body suit covered in trackers and Rokoko Studio.',
   'A classmate wore the suit and acted out the dinosaur for me. I built the dinosaur’s skeleton in Blender, imported the Rokoko animations, and applied them to the dinosaur and to the human.',
   'I then built the jungle scene, set up the shots with Blender cameras and rendered the final film.'],
  media:[{video:'media/dino-jungle.mp4',poster:'media/dino-jungle-poster.jpg'},{img:'media/dino-jungle-1.jpg',alt:'The caveman in the jungle, from the film'},{img:'media/dino-jungle-4.jpg',alt:'Motion capture session: a classmate in the mocap suit crawls like the dinosaur'},{img:'media/dino-jungle-5.jpg',alt:'Motion capture session: the actor in the suit while the animation shows on screen'},{img:'media/dino-jungle-6.jpg',alt:'The jungle scene and camera setup in Blender'},{img:'media/dino-jungle-7.jpg',alt:'The dinosaur rig built in Blender'}]},
 
-{name:'Vendetta',cat:'2D game · Unity',col:'#d4a64a',
+{name:'Vendetta',ad:'media/ads/vendetta.jpg',cat:'2D game · Unity',col:'#d4a64a',
  stats:[['Team','4 people'],['Duration','Half a semester (about 7 weeks)'],['Tools','Unity, C#, GitHub'],['Context','Game Design module, 1st year'],['Status','3 levels and a final boss, never fully finished']],
  text:['A 2D pixel-art action platformer, and one of the first games I made in my bachelor, for the first-year Game Design module. We had about seven weeks as a team of four, and we knew almost nothing about programming or game design when we started.',
   'Tony Vendetta is a mobster betrayed by his boss, who killed his family and tried to kill him too. Now he wants revenge. The game is set in a retro world where robotics advanced much faster than in reality: people already graft robotic parts onto their bodies, and the mafia runs an underground trade in robotic limbs. Some mob bosses even have tommy guns instead of arms. We built three levels, with a boss fight against Bruno Moretti at the end.',
   'It is not the prettiest or the most fun game, but it is where I learned the basics of making a game and of working on one as a team. It is where I really learned to use GitHub with a team, applied the object-oriented programming concepts I had just learned, and helped build a visual identity and an aesthetic for a game.'],
  media:[{video:'media/vendetta.mp4',poster:'media/vendetta-poster.jpg'},{img:'media/vendetta-1.jpg',alt:'Gameplay: Tony Vendetta running across the rooftops, with a saw blade trap'},{img:'media/vendetta-2.jpg',alt:'Gameplay: Tony with a tommy gun next to a swinging spiked ball'},{img:'media/vendetta-tony.jpg',alt:'Character art of Tony Vendetta, the main character'},{img:'media/vendetta-moretti.jpg',alt:'Character art of Bruno Moretti, the half-robot final boss'}]},
 
-{name:'Contact',cat:'Let’s talk',col:'#ff7a1a',sample:true,
+{name:'Contact',ad:'media/ads/contact.jpg',cat:'Let’s talk',col:'#ff7a1a',sample:true,
  stats:[['Email','[EMAIL]'],['LinkedIn','[PROFILE]'],['GitHub','[ACCOUNT]']],
  text:['My contact details: email, LinkedIn, GitHub.'],media:[]}
 ];
@@ -402,7 +403,9 @@ const poleM=mat({color:0x1a2228}),LAMPS=[];for(let i=0;i<NLAMP;i++){const o=new 
 
 // ---------- arrets : grands panneaux publicitaires ----------
 const signs=[],BW=11.6,BH=4.8,BY=6.7;
-function signTex(s){return ctex(768,320,(g,w,h)=>{seed=90+s.i;const c=new T3.Color(s.col),hex=k=>'#'+c.clone().multiplyScalar(k).getHexString();
+const ADP=[];// affiches : chargees avant la fin de l'ecran de chargement
+function signTex(s){if(s.ad){const t=ctex(1536,636,(g,w,h)=>{g.fillStyle='#05080e';g.fillRect(0,0,w,h)});ADP.push(new Promise(ok=>{const im=new Image();im.onload=()=>{t.userData.c.getContext('2d').drawImage(im,0,0,1536,636);t.anisotropy=Math.min(8,R.capabilities.getMaxAnisotropy());t.needsUpdate=true;ok()};im.onerror=ok;im.src=s.ad}));return t}
+ return ctex(768,320,(g,w,h)=>{seed=90+s.i;const c=new T3.Color(s.col),hex=k=>'#'+c.clone().multiplyScalar(k).getHexString();
  const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,hex(.2));gr.addColorStop(.55,hex(.52));gr.addColorStop(1,hex(.95));g.fillStyle=gr;g.fillRect(0,0,w,h);
  for(let i=0;i<5;i++){const x=w*(.1+.2*i),rg=g.createRadialGradient(x,h+20,0,x,h+20,150);rg.addColorStop(0,'rgba(255,244,214,.42)');rg.addColorStop(1,'rgba(255,244,214,0)');g.fillStyle=rg;g.fillRect(0,0,w,h)}grit(g,w,h,2600,.08);
  g.textAlign='center';g.textBaseline='middle';const t=s.name.toUpperCase(),fit=(tx,px,mw)=>{do{g.font=`italic 700 ${px}px ${FONT}`;px-=3}while(g.measureText(tx).width>mw&&px>20);return px+3};
@@ -417,7 +420,7 @@ function buildStops(){const steel=mat({color:0x151b20}),lampM=bas({color:0xfff2c
  const cy=new T3.Mesh(new T3.CylinderGeometry(.55,.62,BY-BH/2,10),steel);cy.position.set(BW*.24,(BY-BH/2)/2,0);o.add(cy);box(BW*.86,.5,.7,steel,0,BY-BH/2-.5,0,o);
  for(const sz of[-1,1]){box(BW+.8,.1,1.1,steel,0,BY-BH/2-.42,sz*.95,o);box(BW+.8,.06,.06,steel,0,BY-BH/2+.25,sz*1.48,o);for(let i=0;i<=6;i++)box(.06,.7,.06,steel,-BW/2-.4+i*(BW+.8)/6,BY-BH/2-.08,sz*1.48,o);
   for(let i=0;i<5;i++){const x=BW*(-.4+.2*i);box(.07,.07,1.3,steel,x,BY-BH/2-.5,sz*2,o);box(.5,.16,.3,lampM,x,BY-BH/2-.42,sz*2.6,o);glow(1.5,o,x,BY-BH/2-.3,sz*2.6,.8)}}
- o.position.set(s.bx,0,s.z);o.rotation.y=-(Math.PI/2+.22);s.img=tex.userData.c.toDataURL();const hb=box(BW+.5,BH+.5,2,bas({visible:false}),0,BY,0,o);hb.userData.stop=s;signs.push(hb);
+ o.position.set(s.bx,0,s.z);o.rotation.y=-(Math.PI/2+.22);s.img=s.ad||tex.userData.c.toDataURL();const hb=box(BW+.5,BH+.5,2,bas({visible:false}),0,BY,0,o);hb.userData.stop=s;signs.push(hb);
  const ar=new T3.Mesh(new T3.ConeGeometry(.6,1.1,4),bas({color:0xffd23a,fog:false}));ar.rotation.x=Math.PI;ar.position.y=BY+BH/2+1.2;ar.visible=false;o.add(ar);s.arrow=ar;S.add(o)})}
 // lumieres : nuit bleu-vert, lampadaires au sodium qui balaient la voiture, appoint froid cote camera
 S.add(new T3.HemisphereLight(0x6f9ba8,0x1a2a30,.8));{const rl=new T3.DirectionalLight(0x7fc0d0,.42);rl.position.set(30,14,8);S.add(rl)}{const fl=new T3.DirectionalLight(0x9db4c4,.4);fl.position.set(-8,6,-6);S.add(fl)}const key=new T3.DirectionalLight(0xd6e6ee,.5);S.add(key,key.target);
@@ -669,7 +672,7 @@ window.__t={step,draw,ui,walk:d=>{dir=d},set:z=>{pz=z;moved=true},openP,STOPS,ca
 const fonts=document.fonts?document.fonts.load('italic 700 40px "Chakra Petch"'):Promise.resolve();
 const carG=MODEL.drive?import('./car-model.js').then(m=>{const bin=atob(m.default),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);return new Promise((ok,ko)=>new GLTFLoader().parse(buf.buffer,'',ok,ko))}).then(g=>{window.__carG=g}):null;
 const glb=import('./model.js').then(m=>{const bin=atob(m.default),buf=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)buf[i]=bin.charCodeAt(i);return new Promise((ok,ko)=>new GLTFLoader().parse(buf.buffer,'',ok,ko))});
-Promise.all([glb,carG,Promise.race([fonts,new Promise(r=>setTimeout(r,2500))]).catch(()=>{})]).then(([g])=>{setup(g);buildStops();step(.016);ready=true;document.getElementById('load').classList.add('off');window.__ready=true;requestAnimationFrame(loop)}).catch(e=>{document.getElementById('load').textContent='The 3D model could not be loaded.';console.error(e)});
+Promise.all([glb,carG,Promise.race([fonts,new Promise(r=>setTimeout(r,2500))]).catch(()=>{})]).then(([g])=>{setup(g);buildStops();return Promise.race([Promise.all(ADP),new Promise(r=>setTimeout(r,6000))])}).then(()=>{step(.016);ready=true;document.getElementById('load').classList.add('off');window.__ready=true;requestAnimationFrame(loop)}).catch(e=>{document.getElementById('load').textContent='The 3D model could not be loaded.';console.error(e)});
 </script>
 </body>
 </html>
