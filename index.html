@@ -24,7 +24,8 @@
   "address":{"@type":"PostalAddress","addressLocality":"Lucerne","addressCountry":"CH"},
   "knowsLanguage":["fr","en"],
   "knowsAbout":["Virtual reality","Augmented reality","Game development","Unity","Unreal Engine","Motion capture","Blender","Lens Studio"],
-  "sameAs":["https://github.com/Apz1800"]}}
+  "email":"mailto:adrien.puetzer@outlook.com",
+  "sameAs":["https://github.com/Apz1800","https://www.linkedin.com/in/adrien-puetzer-021b19331"]}}
 </script>
 <meta name="claude:search" content="Adrien’s 3D portfolio in the style of an early-2000s console game cutscene. You drive a black convertible along a highway at night, and each big billboard by the road opens a project: photos, videos, team, duration, tools and a short description.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -162,6 +163,8 @@ button:focus-visible{text-decoration:underline;text-underline-offset:4px}
 .wip{font-size:12px;font-weight:800;letter-spacing:.14em;color:#14100a;background:#ffe24a;padding:4px 12px;text-shadow:none;clip-path:polygon(7px 0,100% 0,calc(100% - 7px) 100%,0 100%)}
 .psheet .back{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:30px;border-bottom:0;padding:0}
 .psheet .back div{padding:7px 0}
+.psheet .back a{color:#e6f2ff;text-decoration:underline;text-decoration-color:rgba(73,178,255,.7);text-underline-offset:3px;overflow-wrap:anywhere}
+.psheet .back a:hover,.psheet .back a:focus-visible{color:var(--blue)}
 /* bouton de retour : a droite, bleu de base, blanc au survol */
 #mclose{position:relative;isolation:isolate;align-self:flex-end;margin-top:6px;min-height:50px;padding:0 30px 0 32px;display:flex;align-items:center;gap:10px;font-size:17px;border:1px solid #bfe3ff;color:#06101e;background:linear-gradient(90deg,#96d7ff,#49b2ff 70%,#3a9cf0);text-decoration:none}
 /* survol : un panneau blanc balaie le bouton de gauche a droite (et repart vers la droite en sortant), la fleche avance */
@@ -303,7 +306,15 @@ button.gnav{position:absolute}
 <p>It is not the prettiest or the most fun game, but it is where I learned the basics of making a game and of working on one as a team. It is where I really learned to use GitHub with a team, applied the object-oriented programming concepts I had just learned, and helped build a visual identity and an aesthetic for a game.</p>
 
 </section>
-<p><a href="https://github.com/Apz1800">GitHub: Apz1800</a></p>
+<section>
+<h2>Contact</h2>
+<p>Let’s talk</p>
+<ul><li>Email: adrien.puetzer@outlook.com</li><li>Phone: +41 78 965 93 33</li><li>LinkedIn: Adrien Puetzer</li><li>GitHub: Apz1800</li></ul>
+<p>Looking for someone for a job or an internship in XR, games or mobile? I’d be happy to talk.</p>
+<p>Email is the fastest way to reach me. You can also find me on LinkedIn and GitHub.</p>
+
+</section>
+<p><a href="mailto:adrien.puetzer@outlook.com">Email: adrien.puetzer@outlook.com</a> · <a href="https://www.linkedin.com/in/adrien-puetzer-021b19331">LinkedIn: Adrien Puetzer</a> · <a href="https://github.com/Apz1800">GitHub: Apz1800</a></p>
 </main>
 <!--/SEO-->
 <h1 style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Adrien · Portfolio</h1>
@@ -405,9 +416,9 @@ const PROJETS=[
   'It is not the prettiest or the most fun game, but it is where I learned the basics of making a game and of working on one as a team. It is where I really learned to use GitHub with a team, applied the object-oriented programming concepts I had just learned, and helped build a visual identity and an aesthetic for a game.'],
  media:[{video:'media/vendetta.mp4',poster:'media/vendetta-poster.jpg'},{img:'media/vendetta-1.jpg',alt:'Gameplay: Tony Vendetta running across the rooftops, with a saw blade trap'},{img:'media/vendetta-2.jpg',alt:'Gameplay: Tony with a tommy gun next to a swinging spiked ball'},{img:'media/vendetta-tony.jpg',alt:'Character art of Tony Vendetta, the main character'},{img:'media/vendetta-moretti.jpg',alt:'Character art of Bruno Moretti, the half-robot final boss'}]},
 
-{name:'Contact',ad:'media/ads/contact.jpg',cat:'Let’s talk',col:'#ff7a1a',sample:true,
- stats:[['Email','[EMAIL]'],['LinkedIn','[PROFILE]'],['GitHub','[ACCOUNT]']],
- text:['My contact details: email, LinkedIn, GitHub.'],media:[]}
+{name:'Contact',ad:'media/ads/contact.jpg',cat:'Let’s talk',col:'#ff7a1a',noGallery:true,
+ stats:[['Email','adrien.puetzer@outlook.com','mailto:adrien.puetzer@outlook.com'],['Phone','+41 78 965 93 33','tel:+41789659333'],['LinkedIn','Adrien Puetzer','https://www.linkedin.com/in/adrien-puetzer-021b19331'],['GitHub','Apz1800','https://github.com/Apz1800']],
+ text:['Looking for someone for a job or an internship in XR, games or mobile? I’d be happy to talk.','Email is the fastest way to reach me. You can also find me on LinkedIn and GitHub.'],media:[]}
 ];
 const STOPS=PROJETS;
 const SP=36;STOPS.forEach((s,i)=>{s.i=i;s.z=-20-i*SP;s.sx=1;s.col=s.col||COL[i%6];s.bx=16;s.by=6.7});
@@ -717,7 +728,7 @@ const fill=document.createElement('b');map.append(fill);STOPS.forEach(s=>{const 
 const $=id=>document.getElementById(id);
 function openP(p){$('mc').textContent=p.cat;$('mt').textContent=p.name;$('mw').hidden=!p.wip;$('msa').hidden=!p.sample;
  const tx=$('mx');tx.innerHTML='';(p.text||[]).forEach(t=>{const e=document.createElement('p');e.textContent=t;tx.append(e)});
- const b=$('mb');b.innerHTML='';(p.stats||[]).forEach(([k,val])=>{const d=document.createElement('div'),a=document.createElement('span'),c=document.createElement('span');a.textContent=k;c.textContent=val;d.append(a,c);b.append(d)});
+ const b=$('mb');b.innerHTML='';(p.stats||[]).forEach(([k,val,href])=>{const d=document.createElement('div'),a=document.createElement('span'),c=document.createElement('span');a.textContent=k;if(href){const l=document.createElement('a');l.href=href;l.textContent=val;if(/^https?:/.test(href)){l.target='_blank';l.rel='noopener'}c.append(l)}else c.textContent=val;d.append(a,c);b.append(d)});
  md.querySelector('.gal').hidden=!!p.noGallery&&!(p.media&&p.media.length);gallery(p);dir=hold=0;v=0;md.classList.add('show');$('mclose').focus({preventScroll:true});md.querySelector('.sheet').scrollTop=0}
 // galerie : grande vue + vignettes ; emplacements « à venir » tant que media est vide
 // galerie : fleches gauche/droite (et touches ← →, glisser sur mobile), compteur ; emplacement « coming soon » tant que media est vide

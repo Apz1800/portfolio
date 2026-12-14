@@ -15,7 +15,7 @@ for (const p of PROJETS) {
     + p.text.map(t => `<p>${esc(t)}</p>`).join('\n') + '\n'
     + '\n</section>\n';
 }
-out += '<p><a href="https://github.com/Apz1800">GitHub: Apz1800</a></p>\n</main>\n<!--/SEO-->';
+out += '<p><a href="mailto:adrien.puetzer@outlook.com">Email: adrien.puetzer@outlook.com</a> · <a href="https://www.linkedin.com/in/adrien-puetzer-021b19331">LinkedIn: Adrien Puetzer</a> · <a href="https://github.com/Apz1800">GitHub: Apz1800</a></p>\n</main>\n<!--/SEO-->';
 if (h.includes('<!--SEO-->')) h = h.replace(/<!--SEO-->[\s\S]*?<!--\/SEO-->/, out);
 else h = h.replace('<body>', '<body>\n' + out);
 fs.writeFileSync(f, h);
