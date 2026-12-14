@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<!-- Affiche The Door : facon affiche de film / jaquette de jeu des annees 2000
+     (titre dore biseaute, teal & orange, contre-jour, bloc de credits condense, lauriers).
+     Rendu : node render.mjs <ce dossier> <sortie> door -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=Antonio:wght@200;400;600&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:794px;overflow:hidden;background:#03080b}
+#ad{position:relative;width:1920px;height:794px;overflow:hidden;background:#03080b}
+.abs{position:absolute}
+#bg{position:absolute;left:-30px;top:-60px;width:1980px;height:1088px;background:url(swamp.jpg) 0 0/100% 100%;filter:blur(1.4px) brightness(.85) saturate(1.35) hue-rotate(-32deg) contrast(1.06)}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.gold{background:linear-gradient(180deg,#fffbea 0%,#f9e2a0 26%,#d9a443 47%,#8a5514 53%,#c98f32 64%,#f6d58a 84%,#fff3cc 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px rgba(255,236,190,.55)}
+.bill{font-family:Antonio;color:#a8c3c8;text-transform:uppercase;white-space:nowrap}
+.bill b{font-weight:400;font-size:25px;letter-spacing:.04em;color:#cfe0e2}
+.bill i{font-style:normal;font-weight:200;font-size:14px;letter-spacing:.08em;margin:0 .45em}
+</style></head><body><div id="ad">
+ <div id="bg"></div>
+ <!-- etalonnage teal, assombri a gauche pour le titre -->
+ <div class="abs" style="inset:0;background:linear-gradient(180deg,rgba(0,40,48,.35),rgba(0,18,24,.15) 50%,rgba(0,10,14,.65))"></div>
+ <div class="abs" style="left:0;top:0;bottom:0;width:1100px;background:linear-gradient(90deg,rgba(2,9,12,.9) 0%,rgba(2,9,12,.72) 45%,rgba(2,9,12,.2) 80%,transparent)"></div>
+
+ <svg class="abs" style="left:0;top:0" width="1920" height="794" viewBox="0 0 1920 794">
+  <defs>
+   <clipPath id="hole"><path d="M1270 622 L1270 330 A90 90 0 0 1 1450 330 L1450 622 Z"/></clipPath>
+   <radialGradient id="core" cx="50%" cy="55%" r="55%"><stop offset="0" stop-color="#fffaf0" stop-opacity=".95"/><stop offset=".45" stop-color="#ffe2a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffb347" stop-opacity="0"/></radialGradient>
+   <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#ffcf7d" stop-opacity=".75"/><stop offset=".4" stop-color="#ff9a3c" stop-opacity=".25"/><stop offset="1" stop-color="#ff7a1a" stop-opacity="0"/></radialGradient>
+   <linearGradient id="ray" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd690" stop-opacity=".55"/><stop offset="1" stop-color="#ffb04a" stop-opacity="0"/></linearGradient>
+   <linearGradient id="spill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd590" stop-opacity=".7"/><stop offset=".5" stop-color="#ff9e45" stop-opacity=".28"/><stop offset="1" stop-color="#ff8a2a" stop-opacity="0"/></linearGradient>
+   <linearGradient id="wood" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#2a1a12"/><stop offset=".7" stop-color="#4a2c1a"/><stop offset="1" stop-color="#8a5a30"/></linearGradient>
+   <linearGradient id="frame" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1a2226"/><stop offset=".5" stop-color="#2c3236"/><stop offset="1" stop-color="#151b1e"/></linearGradient>
+   <linearGradient id="shadow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#02070a" stop-opacity=".9"/><stop offset="1" stop-color="#02070a" stop-opacity="0"/></linearGradient>
+   <filter id="b6"><feGaussianBlur stdDeviation="6"/></filter>
+   <filter id="b14"><feGaussianBlur stdDeviation="14"/></filter>
+   <filter id="b30"><feGaussianBlur stdDeviation="30"/></filter>
+   <filter id="vil"><feColorMatrix type="matrix" values="1.25 .1 0 0 .12  .05 1.1 0 0 .08  0 0 .85 0 .02  0 0 0 1 0"/></filter>
+   <radialGradient id="crea"><stop offset="0" stop-color="#fff8d8"/><stop offset=".25" stop-color="#ffe680" stop-opacity=".8"/><stop offset="1" stop-color="#ffc840" stop-opacity="0"/></radialGradient>
+  </defs>
+
+  <!-- grand halo chaud derriere la porte -->
+  <ellipse cx="1360" cy="440" rx="420" ry="300" fill="url(#halo)"/>
+  <!-- rayons -->
+  <g filter="url(#b14)" style="mix-blend-mode:screen">
+   <path d="M1300 400 L980 794 L1180 794 Z" fill="url(#ray)" opacity=".55"/>
+   <path d="M1340 420 L1250 794 L1420 794 Z" fill="url(#ray)" opacity=".45"/>
+   <path d="M1420 400 L1560 794 L1760 794 Z" fill="url(#ray)" opacity=".5"/>
+   <path d="M1440 360 L1920 560 L1920 700 Z" fill="url(#ray)" opacity=".35"/>
+   <path d="M1280 360 L760 600 L780 690 Z" fill="url(#ray)" opacity=".3"/>
+  </g>
+  <!-- lumiere au sol devant la porte -->
+  <path d="M1262 622 L1458 622 L1820 794 L900 794 Z" fill="url(#spill)" filter="url(#b6)"/>
+
+  <!-- encadrement de porte, debout seul dans le marais -->
+  <path d="M1240 632 L1240 330 A120 120 0 0 1 1480 330 L1480 632 L1450 632 L1450 330 A90 90 0 0 0 1270 330 L1270 632 Z" fill="url(#frame)"/>
+  <path d="M1270 632 L1270 330 A90 90 0 0 1 1450 330 L1450 632" fill="none" stroke="#ffcf8a" stroke-width="3" stroke-opacity=".9"/>
+  <path d="M1240 632 L1240 330 A120 120 0 0 1 1480 330 L1480 632" fill="none" stroke="#6fd6e0" stroke-opacity=".28" stroke-width="2"/>
+  <!-- l'autre monde : le village, surexpose -->
+  <g clip-path="url(#hole)">
+   <image href="village.jpg" x="1150" y="230" width="440" height="253" preserveAspectRatio="none" filter="url(#vil)" transform="translate(0 0)"/>
+   <image href="village.jpg" x="1130" y="236" width="660" height="380" preserveAspectRatio="xMidYMid slice" filter="url(#vil)"/>
+   <rect x="1260" y="230" width="200" height="400" fill="url(#core)"/>
+  </g>
+  <!-- battant ouvert vers nous -->
+  <path d="M1270 622 L1270 330 C1270 272 1252 238 1232 232 C1212 238 1194 272 1194 320 L1194 656 Z" fill="url(#wood)"/>
+  <g stroke="#140c07" stroke-width="2" opacity=".8"><line x1="1212" y1="272" x2="1212" y2="644"/><line x1="1232" y1="236" x2="1232" y2="638"/><line x1="1251" y1="252" x2="1251" y2="630"/></g>
+  <g fill="#0d0f10" stroke="#5d4a34" stroke-width="1"><path d="M1194 360 L1270 372 L1270 384 L1194 374Z"/><path d="M1194 560 L1270 560 L1270 572 L1194 574Z"/></g>
+  <circle cx="1206" cy="470" r="6" fill="#0d0f10" stroke="#c99a52" stroke-width="2"/>
+  <path d="M1268 330 L1270 622" stroke="#ffd08a" stroke-width="4" opacity=".9"/>
+  <!-- coeur de lumiere qui deborde du cadre -->
+  <ellipse cx="1360" cy="470" rx="150" ry="230" fill="url(#core)" filter="url(#b30)" opacity=".8" style="mix-blend-mode:screen"/>
+
+  <linearGradient id="fl" x1="0" x2="1"><stop offset="0" stop-color="#bfefff" stop-opacity="0"/><stop offset=".5" stop-color="#e9fbff" stop-opacity=".8"/><stop offset="1" stop-color="#bfefff" stop-opacity="0"/></linearGradient>
+  <rect x="700" y="446" width="1320" height="4" fill="url(#fl)" filter="url(#b6)"/>
+  <rect x="980" y="447" width="760" height="1.2" fill="url(#fl)"/>
+  <!-- ombre longue du personnage vers nous -->
+  <path d="M1306 756 L1394 756 L1450 794 L1270 794 Z" fill="url(#shadow)" filter="url(#b6)"/>
+  <!-- personnage de dos, casque VR, en contre-jour : halo puis silhouette -->
+  <g id="fig">
+   <path d="M1348 392 C1362 392 1370 400 1371 410 L1386 408 C1390 408 1391 411 1391 414 L1390 428 C1390 431 1388 433 1385 433 L1370 433 C1368 440 1364 446 1359 448 L1360 456 C1374 460 1390 464 1398 474 C1404 482 1406 492 1408 504 C1414 524 1420 546 1428 560 C1436 572 1444 580 1452 584 C1458 588 1458 598 1450 598 C1440 598 1430 590 1422 580 C1414 570 1404 554 1398 540 C1394 530 1392 520 1390 512 L1388 540 C1388 570 1386 590 1388 612 C1390 650 1394 690 1398 742 C1408 746 1410 756 1400 758 L1366 758 L1364 700 L1354 626 L1348 626 L1342 700 L1340 758 L1306 758 C1298 756 1300 748 1308 744 L1312 690 L1316 612 C1316 590 1316 570 1316 540 L1314 512 C1308 530 1306 560 1306 590 C1306 604 1304 614 1298 618 C1290 620 1284 612 1284 600 C1284 580 1286 550 1288 524 C1290 500 1292 484 1300 474 C1310 464 1326 460 1340 456 L1341 448 C1334 446 1328 438 1327 428 L1324 424 L1326 417 C1326 402 1334 392 1348 392 Z"/>
+   <path d="M1326 414 L1319 403 L1329 403 L1327 390 L1338 395 L1342 382 L1351 391 L1360 383 L1362 394 L1372 392 L1369 403 L1375 405 L1370 412 Z"/>
+  </g>
+  <use href="#fig" fill="#ffc977" filter="url(#b6)" opacity=".95"/>
+  <use href="#fig" fill="#05090b" stroke="#ffd79a" stroke-width="1.2" stroke-opacity=".8"/>
+  <!-- sangle du casque -->
+  <path d="M1326 421 Q1348 427 1371 421" stroke="#ffd79a" stroke-width="1" fill="none" opacity=".35"/>
+
+  <!-- la creature magique perdue, qui montre le chemin -->
+  <g id="trail" fill="#ffe9a8"></g>
+  <circle cx="1556" cy="452" r="70" fill="url(#crea)" opacity=".85"/>
+  <path d="M1556 432 Q1560 446 1574 450 Q1561 456 1563 474 Q1556 462 1548 474 Q1550 456 1537 450 Q1551 446 1556 432Z" fill="#fff6cf"/>
+  <circle cx="1552" cy="451" r="2.4" fill="#3a2c10"/><circle cx="1561" cy="451" r="2.4" fill="#3a2c10"/>
+ </svg>
+
+ <!-- lauriers -->
+ <svg class="abs" style="left:1630px;top:60px" width="230" height="150" viewBox="0 0 230 150" id="laurel"></svg>
+ <div class="abs" style="left:1630px;top:92px;width:230px;text-align:center;font:600 11px/1.3 Cinzel;letter-spacing:.05em;color:#e9d7a8">COMPETITION<br>ENTRY</div>
+ <div class="abs" style="left:1630px;top:130px;width:230px;text-align:center;font:400 10px/1.3 Cinzel;letter-spacing:.14em;color:#bfae86">IMMTECH · HSLU</div>
+
+ <!-- textes -->
+ <div class="abs" style="left:110px;top:64px;width:860px;text-align:center;font:600 21px/1 Cinzel;letter-spacing:.34em;color:#cfe3e6">ONE DOOR. THREE WORLDS. ONE WAY HOME.</div>
+ <div class="abs gold" style="left:110px;top:150px;width:860px;text-align:center;font:700 64px/1 Cinzel;letter-spacing:.5em;padding-left:.5em;filter:drop-shadow(0 3px 0 #2a1806) drop-shadow(0 0 14px rgba(255,180,80,.3))">THE</div>
+ <div class="abs gold" style="left:60px;top:214px;width:960px;text-align:center;font:900 214px/1 Cinzel;letter-spacing:.04em;filter:drop-shadow(0 4px 0 #2a1806) drop-shadow(0 0 26px rgba(255,170,70,.35))">DOOR</div>
+ <div class="abs" style="left:110px;top:452px;width:860px;text-align:center;font:400 19px/1 Cinzel;letter-spacing:.42em;color:#9cc7cc">A VIRTUAL REALITY ADVENTURE</div>
+ <!-- bloc de credits facon affiche de cinema -->
+ <div class="abs bill" style="left:110px;top:560px;width:860px;text-align:center;line-height:1.05">
+  <div><i>an</i><b>Immtech Competition</b><i>entry</i><i>·</i><i>a</i><b>Virtual Reality</b><i>experience</i><i>·</i><i>built in</i><b>Unity</b></div>
+  <div style="margin-top:6px"><b>One Real Door</b><i>in a</i><b>6 × 9 m</b><i>play space</i><i>·</i><b>Three Worlds</b><i>·</i><b>Three Mini-Games</b><i>·</i><i>one</i><b>Lost Magical Creature</b></div>
+  <div style="margin-top:6px"><i>a two-person team project</i><i>·</i><i>by</i><b>Adrien Puetzer</b></div>
+ </div>
+ <div class="abs" style="left:110px;top:706px;width:860px;text-align:center;font:700 17px/1 Cinzel;letter-spacing:.5em;color:#f0dcae">COMING SOON · ONLY IN VR</div>
+ <div class="grain"></div>
+ <div class="abs" style="inset:0;pointer-events:none;box-shadow:inset 0 0 160px 40px rgba(0,6,8,.75)"></div>
+</div>
+<script>
+let s=5;const r=()=>(s=(s*16807)%2147483647)/2147483647;
+// traine de lucioles entre la creature et la porte
+let t='';for(let i=0;i<26;i++){const u=i/25,x=1540-u*170,y=452+Math.sin(u*3.4)*22-u*10+(r()-.5)*14,R=(1-u)*2.6+.8+r()*1.2;t+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${R.toFixed(1)}" opacity="${(.9-u*.5).toFixed(2)}"/>`}
+document.getElementById('trail').innerHTML=t;
+// lauriers : deux branches en arc, feuilles alternees le long de la tangente
+let l='';const D=Math.PI/180;
+for(const m of [1,-1]){l+=`<path d="${(()=>{let d='';for(let k=0;k<=24;k++){const th=(112+k*5)*D,x=115-m*(115-(115+70*Math.cos(th))),y=78+70*Math.sin(th);d+=(k?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)}return d})()}" fill="none" stroke="#d9c28a" stroke-width="2"/>`;
+ for(let i=0;i<11;i++){const th=(118+i*11)*D,x0=115+70*Math.cos(th),y0=78+70*Math.sin(th),tx=-Math.sin(th),ty=Math.cos(th);for(const sd of [-1,1]){const ang=Math.atan2(ty,tx)+sd*.55,cx=x0+Math.cos(ang)*9,cy=y0+Math.sin(ang)*9;const X=115-m*(115-cx),A=m>0?ang/D:180-ang/D;l+=`<ellipse cx="${X.toFixed(1)}" cy="${cy.toFixed(1)}" rx="9.5" ry="3.6" fill="#d9c28a" transform="rotate(${A.toFixed(1)} ${X.toFixed(1)} ${cy.toFixed(1)})"/>`}}}
+document.getElementById('laurel').innerHTML=l;
+Promise.all(['900 100px Cinzel','700 20px Cinzel','600 20px Cinzel','400 20px Cinzel','200 14px Antonio','400 20px Antonio'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{const im=[...document.images];return Promise.all(im.map(i=>i.complete?1:new Promise(o=>i.onload=o)))}).then(()=>{setTimeout(()=>window.__ok=1,200)});
+</script></body></html>
