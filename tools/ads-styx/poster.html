@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Griffy&family=Cinzel:wght@400;600&display=swap">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1920px;height:794px;overflow:hidden;background:#05070d}
+#ad{position:relative;width:1920px;height:794px;overflow:hidden;background:radial-gradient(ellipse 70% 90% at 62% 40%,#2c3d58 0%,#16203a 40%,#080b16 78%)}
+.abs{position:absolute}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.2;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+</style></head><body><div id="ad">
+ <!-- lune -->
+ <div class="abs" style="left:880px;top:20px;width:620px;height:620px;border-radius:50%;box-shadow:0 0 120px 40px rgba(190,215,240,.35),0 0 300px 120px rgba(120,160,210,.18)"></div>
+ <svg class="abs" style="left:880px;top:20px" width="620" height="620" viewBox="0 0 620 620">
+  <defs>
+   <radialGradient id="mg" cx="42%" cy="38%" r="65%"><stop offset="0" stop-color="#f4f8ff"/><stop offset=".6" stop-color="#d9e3f0"/><stop offset="1" stop-color="#a9b9cf"/></radialGradient>
+   <filter id="mt"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="4" seed="7"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .42  0 0 0 0 .55  0 0 0 -2.2 1.35"/></filter>
+   <filter id="mt2"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="3"/><feColorMatrix values="0 0 0 0 .5  0 0 0 0 .56  0 0 0 0 .66  0 0 0 -3 1.6"/></filter>
+   <clipPath id="mc"><circle cx="310" cy="310" r="310"/></clipPath>
+  </defs>
+  <circle cx="310" cy="310" r="310" fill="url(#mg)"/>
+  <g clip-path="url(#mc)" opacity=".55"><rect width="620" height="620" filter="url(#mt)"/></g>
+  <g clip-path="url(#mc)" opacity=".25"><rect width="620" height="620" filter="url(#mt2)"/></g>
+  <g fill="#8394ad" opacity=".28"><circle cx="210" cy="190" r="34"/><circle cx="470" cy="330" r="40"/><circle cx="460" cy="230" r="22"/><circle cx="170" cy="400" r="18"/><circle cx="330" cy="120" r="14"/></g>
+ </svg>
+ <!-- rives : rochers anguleux comme dans le jeu -->
+ <svg class="abs" style="left:0;top:0" width="1920" height="794">
+  <defs><linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d2b44"/><stop offset="1" stop-color="#05080f"/></linearGradient>
+  <filter id="bl" x="-50%" width="200%"><feGaussianBlur stdDeviation="16 2"/></filter><linearGradient id="rf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8f0ff" stop-opacity=".75"/><stop offset="1" stop-color="#e8f0ff" stop-opacity="0"/></linearGradient></defs>
+  <rect x="0" y="560" width="1920" height="234" fill="url(#wt)"/>
+  <path d="M560 560 L700 470 L780 500 L860 440 L940 520 L1000 560Z" fill="#101827"/>
+  <path d="M1360 560 L1420 480 L1500 430 L1560 470 L1640 420 L1760 500 L1920 470 L1920 570Z" fill="#0d1422"/>
+  <path d="M1380 560 L1450 520 L1520 540 L1600 500 L1700 545 L1920 530 L1920 575Z" fill="#162236"/>
+  <rect x="1100" y="565" width="180" height="229" fill="url(#rf)" opacity=".55" filter="url(#bl)"/>
+  <g stroke="#dfe9ff" stroke-opacity=".5" stroke-width="3">${''}</g>
+ </svg>
+ <div id="ripples"></div>
+ <!-- brume -->
+ <div class="abs" style="left:0;right:0;top:500px;height:120px;background:linear-gradient(180deg,transparent,rgba(170,195,225,.22) 50%,transparent)"></div>
+ <svg class="abs" style="left:0;top:0" width="1920" height="794" viewBox="0 0 1920 794">
+  <defs>
+   <linearGradient id="bd" gradientUnits="userSpaceOnUse" x1="0" y1="612" x2="0" y2="656"><stop offset="0" stop-color="#060910"/><stop offset=".25" stop-color="#060910" stop-opacity=".55"/><stop offset="1" stop-color="#060910" stop-opacity=".08"/></linearGradient>
+   <radialGradient id="lg"><stop offset="0" stop-color="#ffd58a" stop-opacity=".9"/><stop offset="1" stop-color="#ffb850" stop-opacity="0"/></radialGradient>
+   <radialGradient id="wisp"><stop offset="0" stop-color="#e9f4ff" stop-opacity=".95"/><stop offset=".35" stop-color="#9fc8ff" stop-opacity=".35"/><stop offset="1" stop-color="#9fc8ff" stop-opacity="0"/></radialGradient>
+   <linearGradient id="gh" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#cfe2ff" stop-opacity="0"/><stop offset=".5" stop-color="#cfe2ff" stop-opacity=".35"/><stop offset="1" stop-color="#e6f0ff" stop-opacity=".6"/></linearGradient>
+  </defs>
+  <!-- rame de la rameuse, cote eloigne (derriere la coque) -->
+  <g stroke="#141e33" fill="#141e33" stroke-linecap="round">
+   <line x1="1232" y1="448" x2="1150" y2="622" stroke-width="7"/>
+   <line x1="1223" y1="446" x2="1242" y2="452" stroke-width="7"/>
+   <path d="M1152 616 C1136 622 1128 650 1138 656 C1150 660 1166 640 1160 620Z" fill="url(#bd)" stroke="none"/>
+  </g>
+  <g fill="#060910" stroke="#060910" stroke-linecap="round" stroke-linejoin="round">
+   <!-- coque -->
+   <path d="M972 546 C1030 618 1350 618 1405 546 Z"/>
+   <path d="M972 548 C944 520 936 474 962 455 C984 440 1006 462 990 478 C980 487 968 476 977 469" fill="none" stroke-width="13"/>
+   <path d="M1403 548 C1440 510 1456 440 1424 418 C1400 402 1378 430 1396 446 C1408 455 1420 443 1410 437" fill="none" stroke-width="14"/>
+   <!-- rameur 1 : corps, cou fin, grosse tete, cheveux en pointes rejetes en arriere -->
+   <path d="M1096 548 L1102 486 Q1106 466 1120 466 Q1134 466 1137 486 L1142 548 Z"/>
+   <path d="M1118 470 L1120 442" stroke-width="7"/>
+   <circle cx="1120" cy="414" r="29"/>
+   <path d="M1092 410 L1090 418 L1084 420 L1092 424 Z"/>
+   <path d="M1096 398 L1104 380 L1112 386 L1124 366 L1130 384 L1146 370 L1146 390 L1166 384 L1154 402 L1170 410 L1148 414 Z"/>
+   <!-- bras du rameur 1 sur sa rame -->
+   <path d="M1112 478 L1096 470 L1082 462" fill="none" stroke-width="8"/>
+   <path d="M1110 484 L1082 502 L1054 520" fill="none" stroke-width="8"/>
+   <!-- rameuse 2 -->
+   <path d="M1238 548 L1244 490 Q1248 470 1261 470 Q1274 470 1277 490 L1282 548 Z"/>
+   <path d="M1258 472 L1260 446" stroke-width="7"/>
+   <circle cx="1261" cy="418" r="28"/>
+   <path d="M1234 414 L1230 422 L1236 426 Z"/>
+   <path d="M1236 404 Q1244 382 1266 386 Q1290 390 1290 414 Q1300 440 1320 452 Q1294 456 1284 432 Z"/>
+   <path d="M1254 482 L1238 474 L1224 466" fill="none" stroke-width="8"/>
+   <path d="M1252 488 L1224 506 L1198 522" fill="none" stroke-width="8"/>
+   <!-- rame du rameur 1, cote proche (devant la coque) -->
+   <line x1="1090" y1="444" x2="1008" y2="618" stroke-width="7"/>
+   <line x1="1081" y1="441" x2="1100" y2="448" stroke-width="7"/>
+   <path d="M1010 612 C994 618 986 646 996 652 C1008 656 1024 636 1018 616Z" fill="url(#bd)" stroke="none"/>
+   <!-- mat de lanterne -->
+   <path d="M1404 548 C1398 500 1430 440 1470 430" fill="none" stroke-width="6"/>
+   <line x1="1470" y1="430" x2="1470" y2="446" stroke-width="3"/>
+  </g>
+  <!-- remous sous les pales -->
+  <g fill="none" stroke="#dfeaff" stroke-linecap="round">
+   <ellipse cx="1012" cy="616" rx="26" ry="5" stroke-opacity=".55" stroke-width="2"/>
+   <ellipse cx="1012" cy="618" rx="46" ry="8" stroke-opacity=".22" stroke-width="2"/>
+   <ellipse cx="1153" cy="624" rx="22" ry="4" stroke-opacity=".35" stroke-width="2"/>
+  </g>
+  <circle cx="1470" cy="460" r="60" fill="url(#lg)"/>
+  <rect x="1460" y="446" width="20" height="26" rx="3" fill="#ffcf7a" stroke="#060910" stroke-width="3"/>
+  <ellipse cx="1470" cy="618" rx="26" ry="5" fill="#ffcf7a" opacity=".22"/>
+  <!-- mains d'ames perdues qui sortent du Styx -->
+  <g fill="url(#gh)">
+   <path d="M904 612 L909 560 L902 526 L909 524 L915 552 L917 514 L924 514 L924 550 L930 518 L937 520 L933 556 L941 536 L947 540 L938 572 L935 612 Z"/>
+   <path d="M1560 616 L1566 562 L1556 528 L1563 525 L1572 554 L1574 514 L1582 514 L1582 552 L1590 520 L1597 523 L1592 558 L1600 540 L1606 544 L1596 572 L1592 616 Z"/>
+   <path d="M1690 650 L1693 616 L1688 598 L1693 596 L1698 612 L1700 588 L1705 588 L1705 610 L1709 592 L1714 594 L1711 616 L1710 650 Z" opacity=".7"/>
+  </g>
+  <!-- feux follets : ames errantes -->
+  <g id="wisps"></g>
+ </svg>
+ <svg id="vines" class="abs" style="left:0;top:0" width="1920" height="794"></svg>
+ <div class="abs" style="left:0;top:0;bottom:0;width:900px;background:linear-gradient(90deg,rgba(5,7,13,.78),rgba(5,7,13,.45) 60%,transparent)"></div>
+ <div class="abs" style="left:120px;top:118px;width:720px;text-align:center;font:400 22px/1 Cinzel;letter-spacing:.32em;color:#b9c9de">ROW TOGETHER · OR SINK TOGETHER</div>
+ <div class="abs" style="left:80px;top:170px;width:800px;text-align:center;font:400 196px/1 Griffy;color:#f2f6fc;text-shadow:0 0 30px rgba(170,200,240,.45),0 6px 0 rgba(0,0,0,.4)">Ferryman</div>
+ <div class="abs" style="left:80px;top:380px;width:800px;text-align:center;font:400 112px/1 Griffy;color:#f2f6fc;text-shadow:0 0 26px rgba(170,200,240,.4),0 5px 0 rgba(0,0,0,.4)">of the Styx</div>
+ <div class="abs" style="left:120px;top:560px;width:720px;text-align:center;font:400 20px/1.6 Cinzel;letter-spacing:.2em;color:#9fb2cc">A TWO-PLAYER MOTION CAPTURE GAME<br>REAL PADDLES · VICON TRACKING</div>
+ <div class="abs" style="left:120px;top:700px;width:720px;text-align:center;font:600 15px/1 Cinzel;letter-spacing:.4em;color:#d8e3f2">COMING SOON</div>
+ <div class="abs" style="right:60px;bottom:28px;font:400 15px/1 Cinzel;letter-spacing:.3em;color:#8fa3bf">ADRIEN PUETZER</div>
+ <div class="grain"></div>
+</div>
+<script>
+// reflets de lune sur l'eau
+let s=11;const r=()=>(s=(s*16807)%2147483647)/2147483647;let h='';
+for(let i=0;i<34;i++){const y=575+i*i*.17+i*2.5,wd=(30+r()*120)*(1+i/30),x=1190-wd/2+(r()-.5)*(80+i*6);h+=`<div class="abs" style="left:${x}px;top:${y}px;width:${wd}px;height:2px;background:rgba(225,236,255,${.55-i*.013})"></div>`}
+document.getElementById('ripples').innerHTML=h;
+// ronces : tiges qui s'enroulent en spirale, epines ; liseré clair cote lune
+const V=document.getElementById('vines');let out='',rim='';
+function seg(x1,y1,x2,y2,wd,col,ox,oy){rim+=`<line x1="${(x1+ox).toFixed(1)}" y1="${(y1+oy).toFixed(1)}" x2="${(x2+ox).toFixed(1)}" y2="${(y2+oy).toFixed(1)}" stroke="#5d77a3" stroke-opacity=".5" stroke-width="${wd.toFixed(1)}" stroke-linecap="round"/>`;out+=`<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${col}" stroke-width="${wd.toFixed(1)}" stroke-linecap="round"/>`}
+function vine(x,y,a,n,len,curl,dir,w0,col,ox=-2,oy=-1.5,thorns=true){let pts=[[x,y]];for(let i=0;i<n;i++){const t=i/n;a+=dir*(.004+Math.pow(t,3)*curl)+(r()-.5)*.05;const st=len*(1-t*.55);x+=Math.cos(a)*st;y+=Math.sin(a)*st;pts.push([x,y])}
+ for(let i=1;i<pts.length;i++){const t=i/pts.length,wd=Math.max(1.4,w0*(1-t));seg(pts[i-1][0],pts[i-1][1],pts[i][0],pts[i][1],wd,col,ox,oy);
+  if(thorns&&i%7===3&&t<.8){const [px,py]=pts[i],[qx,qy]=pts[i-1],ang=Math.atan2(py-qy,px-qx)+(i%2?1.2:-1.2),L=wd*1.4+6;out+=`<path d="M${(px+Math.cos(ang+1.57)*wd*.4).toFixed(1)} ${(py+Math.sin(ang+1.57)*wd*.4).toFixed(1)} L${(px+Math.cos(ang)*L).toFixed(1)} ${(py+Math.sin(ang)*L).toFixed(1)} L${(px-Math.cos(ang+1.57)*wd*.4).toFixed(1)} ${(py-Math.sin(ang+1.57)*wd*.4).toFixed(1)}Z" fill="${col}"/>`}}
+ return pts}
+const C1='#070a12',C2='#0b111d';
+// arbre mort tordu sur la rive droite
+const tr=vine(1800,640,-1.66,58,8.4,.34,-1,40,C1,-2.5,-1,false);
+for(const [i,da,d,n,w] of [[16,-.9,1,40,16],[24,.8,-1,44,15],[32,-.7,1,36,11],[38,.9,-1,30,9],[44,-.5,1,24,7]]){const [x,y]=tr[i],[px,py]=tr[i-1],ang=Math.atan2(y-py,x-px);vine(x,y,ang+da,n,7,.4,d,w,C1,-2.5,-1,true)}
+// ronces a droite
+for(const [x,y,a,n,len,c,d,w] of [[1960,820,-2.0,70,9,.26,-1,34],[1950,600,-2.6,60,8,.3,1,24],[1940,200,2.9,55,7,.32,-1,20],[1960,40,2.5,60,8,.25,1,26],[1880,820,-1.9,40,7,.35,1,16]]){vine(x,y,a,n,len,c,d,w,C2)}
+for(const [x,y,a,n,len,c,d,w] of [[1990,700,-2.4,64,8,.3,1,30],[1990,330,2.7,60,8,.28,-1,24]]){vine(x,y,a,n,len,c,d,w,C1)}
+// gauche (derriere le titre)
+for(const [x,y,a,n,len,c,d,w] of [[-40,820,-1.2,70,9,.26,1,34],[-30,560,-.5,60,8,.3,-1,24],[-40,100,.4,60,8,.3,1,24],[-30,-20,.9,50,7,.3,-1,20],[60,830,-1.4,50,8,.35,-1,18]]){vine(x,y,a,n,len,c,d,w,C2,2,-1.5)}
+V.innerHTML=rim+out;
+// feux follets
+let w='';for(const [x,y,R] of [[1010,500,16],[1530,470,12],[1640,540,18],[880,470,10],[1330,380,9],[1700,430,11],[960,580,8],[1590,600,9]])w+=`<circle cx="${x}" cy="${y}" r="${R}" fill="url(#wisp)"/>`;
+document.getElementById('wisps').innerHTML=w;
+Promise.all(['400 100px Griffy','400 20px Cinzel','600 20px Cinzel'].map(f=>document.fonts.load(f))).then(()=>document.fonts.ready).then(()=>{window.__ok=1});
+</script></body></html>
